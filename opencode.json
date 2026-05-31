@@ -17,10 +17,6 @@
       "command": ["clangd"],
       "extensions": [".c", ".cpp", ".cc", ".cxx", ".h", ".hpp", ".hh", ".hxx"]
     },
-    "pyright": {
-      "command": ["pyright-langserver", "--stdio"],
-      "extensions": [".py", ".pyi"]
-    },
     "yaml-ls": {
       "command": ["yaml-language-server", "--stdio"],
       "extensions": [".yaml", ".yml"]

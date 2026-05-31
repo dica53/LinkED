@@ -30,6 +30,8 @@ dev/
 
 # === Claude Code local settings ===
 .claude/settings.local.json
+# Skills are kept local-only, not published
+.claude/skills/
 
 # === Vite ===
 *.local
