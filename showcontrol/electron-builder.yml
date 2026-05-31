@@ -1,0 +1,31 @@
+appId: com.lightlink.app
+productName: LightLink
+directories:
+  output: release
+  buildResources: build-resources
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - node_modules/**/*
+  - "!node_modules/.cache"
+extraResources:
+  - from: "../rekordbox_stream/target/release/rkbx_link.exe"
+    to: "bin/rkbx_link.exe"
+  - from: "../rekordbox_stream/config"
+    to: "bin/config"
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+mac:
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+linux:
+  target:
+    - target: AppImage
+      arch: [x64]

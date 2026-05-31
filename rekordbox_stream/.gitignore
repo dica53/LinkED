@@ -1,0 +1,24 @@
+# Rust build output
+/target
+
+# Build artifacts
+rkbx_osc.exe
+rkbx_osc.zip
+rkbx_link.exe
+rkbx_link.zip
+
+# Runtime output files
+current_track.txt
+setlist.txt
+
+# Environment variables (contains license key)
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

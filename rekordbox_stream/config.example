@@ -1,0 +1,120 @@
+# rkbx_link configuration
+# Check the readme for more details.
+
+
+# == General Settings ==
+# Replace "evaluation" with your license key
+# You can also set the RKBX_LINK_APP_LICENSEKEY environment variable instead
+app.licensekey evaluation
+# Check for updates at startup (enable only if you have a license)
+app.auto_update true
+# Print debug logs
+app.debug false
+
+# == Beatkeeper ==
+# Rekordbox version to target
+keeper.rekordbox_version 7.2.8
+# How often to fetch song position in Hz
+keeper.update_rate 120
+# Every nth update, perform a slow update
+keeper.slow_update_every_nth 10
+# Delay compensation in ms
+# Positive values advance the output
+keeper.delay_compensation 0
+# Keep track of non-master decks. Uses more CPU, but ensures SIGNIFICANTLY smoother transitions between decks
+keeper.keep_warm true
+# Number of active decks
+keeper.decks 4
+
+
+# == Ableton Link ==
+link.enabled true
+# Cumulative time error before forcing a correction
+link.cumulative_error_tolerance 0.05
+
+
+# == Open Sound Control ==
+osc.enabled true
+# Local address to bind to
+osc.source 127.0.0.1:4450
+# Remote address to send to
+osc.destination 127.0.0.1:4460
+# Time-critical OSC messages will be sent at update_rate/this value.
+# Increasing this saves bandwidth
+# Not all apps can handle 120*n messages per second
+osc.send_every_nth 2
+# Also emit legacy OSC aliases (e.g. /bpm/<deck>/current, /phrase/<deck>/current)
+osc.compat_legacy_paths true
+# Enable/disable messages to save bandwidth
+# Those with "master" enable sending for the currently active deck
+# Those without enable sending of all decks
+# See readme for details
+osc.msg.beat_master true
+osc.msg.beat_master.div_1 false
+osc.msg.beat_master.div_2 false
+osc.msg.beat_master.div_4 false
+osc.msg.time_master true
+osc.msg.phrase_master true
+
+osc.msg.beat true
+osc.msg.beat.div_1 false
+osc.msg.beat.div_2 false
+osc.msg.beat.div_4 false
+osc.msg.time true
+osc.msg.phrase false
+
+
+# == Write current track to file ==
+file.enabled false
+# Path to write to
+file.filename current_track.txt
+
+
+# == Setlist logging with timestamps ==
+setlist.enabled false
+# Artist - Track separator symbol
+setlist.separator -
+# Path to write to
+setlist.filename setlist.txt
+
+
+# == WLED UDP Real-Time ==
+# Enable WLED direct control via UDP or DDP realtime protocol
+wled.enabled false
+# Realtime protocol: udp or ddp
+wled.protocol udp
+# WLED device IP and port (21324 for UDP, 4048 for DDP)
+wled.destination 192.168.1.100:21324
+# Local address to bind (0.0.0.0:0 = any interface, random port)
+wled.source 0.0.0.0:0
+# Number of LEDs on each mirrored strip
+wled.led_count 300
+# Number of equal-length WLED outputs that should receive the same frame
+wled.mirror_output_count 1
+# Seconds before WLED reverts to its saved preset when no UDP packets arrive
+# DDP uses WLED's own realtime timeout setting on the device
+wled.timeout 2
+# UDP port to listen for WLED control commands
+wled.command_port 127.0.0.1:21325
+# Where to send LED snapshots for UI preview
+wled.snapshot_destination 127.0.0.1:4461
+# Send every Nth frame (~17fps at 50Hz when set to 3)
+wled.snapshot_every_nth 3
+
+# == sACN ==
+# Enable sACN output
+sacn.enabled false
+# Local address to bind for sACN
+sacn.source 0.0.0.0
+# Target address(es) for sACN packets (used for unicast)
+sacn.targets 0.0.0.0
+# sACN packet priority (1-200)
+sacn.priority 100
+# sACN universe number
+sacn.universe 1
+# DMX start channel for sACN output
+sacn.start_channel 1
+# sACN transmission mode: multicast or unicast
+sacn.mode multicast
+# Source name for sACN packets
+sacn.source_name rkbx_link

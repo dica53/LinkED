@@ -1,0 +1,50 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+
+    /* ========================================
+       STRICT TYPE CHECKING
+       ======================================== */
+    "strict": true,
+    // Array/object indexing returns T | undefined - catches many runtime errors
+    "noUncheckedIndexedAccess": true,
+    // Optional properties must match declared type exactly (can't assign undefined to optional)
+    "exactOptionalPropertyTypes": true,
+    // Require 'override' keyword when overriding base class methods
+    "noImplicitOverride": true,
+
+    /* ========================================
+       CODE QUALITY
+       ======================================== */
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    // Error if not all code paths return a value
+    "noImplicitReturns": true,
+    // Error on unreachable code (dead code detection)
+    "allowUnreachableCode": false,
+    // Error on unused labels
+    "allowUnusedLabels": false,
+
+    /* ========================================
+       MODULE RESOLUTION
+       ======================================== */
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src"]
+}

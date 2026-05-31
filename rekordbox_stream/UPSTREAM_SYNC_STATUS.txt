@@ -1,0 +1,20 @@
+rekordbox_stream upstream sync status
+
+Legend:
+- caught up to = upstream changes through this commit are reflected here
+- audited through = reviewed through this commit, but some changes may still be pending
+
+Caught up to:
+- upstream master: 7c0337b931e8a2abfe72ba0cb33160ab2d4988a9
+- upstream dev audited through: 3cf708cf6769cad13a61ced8ac9b0aca4e69a869
+
+Findings:
+- macOS support never landed on this fork's master history.
+- `/phrase/.../next` and `/phrase/.../countin` existed locally, were removed in 216b2545970f8b93523efdf86b31f8cc74fa6f7a, and have been restored locally on the current worktree.
+
+Still to reintegrate from upstream:
+- mac support line: 74d1369, c1ba128, 17cc1d6, 811ae0a, fbe1dec, 4e5ab52, 20225c2, 971064f, 5a147ab
+- direct port not applicable as-is: d31955581b69eb628aa9c721ab122de6a0b13ae1
+
+Notes:
+- No shared merge base with upstream; sync is manual.

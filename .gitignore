@@ -1,0 +1,49 @@
+# === Secrets (NEVER commit) ===
+.env
+.env.local
+.env.*.local
+.env.*
+# rekordbox_stream live config holds a license key; commit config.example instead
+rekordbox_stream/config
+
+# === Dependencies ===
+node_modules/
+
+# === Build output ===
+dist/
+dist-electron/
+release/
+*.tsbuildinfo
+# Rust
+target/
+
+# === Runtime / generated artifacts ===
+rekordbox_stream/*.exe
+rekordbox_stream/*.zip
+current_track.txt
+setlist.txt
+# showcontrol user data
+showcontrol/user_configs/*
+
+# === External / cloned repos (kept out of the monorepo) ===
+dev/
+
+# === Claude Code local settings ===
+.claude/settings.local.json
+
+# === Vite ===
+*.local
+
+# === Editor / IDE ===
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# === OS files ===
+.DS_Store
+Thumbs.db
+
+# === Logs ===
+*.log
+npm-debug.log*
